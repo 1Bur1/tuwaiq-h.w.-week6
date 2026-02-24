@@ -1,0 +1,23 @@
+"""
+Day 29 Activity: Correlations
+Tasks:
+1) Compute correlation matrix
+2) Plot heatmap
+3) Plot scatter plots for strong/weak pairs
+"""
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# TODO: Load data from data/day29_correlations.csv
+df = pd.read_csv("day29_correlations.csv")
+
+# TODO: Compute corr and plot heatmap
+corr = df.corr()
+plt.figure(figsize=(6, 5))
+sns.heatmap(corr, annot=True, cmap="coolwarm", vmin=-1, vmax=1)
+plt.show()
+# TODO: Scatter plots for key pairs
+plt.scatter(df["feature_x"], df["feature_y"], alpha=0.5)
+plt.show()
